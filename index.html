@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sukses Seller</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#07111f;
+overflow:hidden;
+color:#fff;
+}
+
+/* BACKGROUND */
+
+.bg-animation{
+position:fixed;
+width:100%;
+height:100%;
+overflow:hidden;
+z-index:-1;
+}
+
+.circle{
+position:absolute;
+border-radius:50%;
+background:rgba(255,255,255,0.05);
+animation:float 10s infinite linear;
+}
+
+.circle:nth-child(1){
+width:180px;
+height:180px;
+left:10%;
+top:20%;
+}
+
+.circle:nth-child(2){
+width:250px;
+height:250px;
+right:5%;
+top:10%;
+animation-duration:14s;
+}
+
+.circle:nth-child(3){
+width:150px;
+height:150px;
+left:40%;
+bottom:5%;
+animation-duration:12s;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0px) rotate(0deg);
+}
+
+50%{
+transform:translateY(-20px) rotate(180deg);
+}
+
+100%{
+transform:translateY(0px) rotate(360deg);
+}
+
+}
+
+/* SPLASH */
+
+.splash-screen{
+position:fixed;
+inset:0;
+background:linear-gradient(135deg,#0f172a,#111827,#1e293b);
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+z-index:9999;
+transition:all .8s ease;
+}
+
+.splash-hide{
+opacity:0;
+visibility:hidden;
+}
+
+.logo-box{
+width:130px;
+height:130px;
+border-radius:35px;
+background:linear-gradient(135deg,#ff6b00,#ff2d55);
+display:flex;
+align-items:center;
+justify-content:center;
+box-shadow:0 0 40px rgba(255,106,0,0.5);
+animation:pulse 2s infinite;
+}
+
+.rocket{
+font-size:60px;
+}
+
+@keyframes pulse{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.08);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
+.splash-title{
+margin-top:25px;
+font-size:38px;
+font-weight:700;
+letter-spacing:1px;
+background:linear-gradient(to right,#ff9a3d,#ffffff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.splash-sub{
+margin-top:10px;
+color:#cbd5e1;
+font-size:15px;
+}
+
+.loader{
+width:220px;
+height:8px;
+background:rgba(255,255,255,0.1);
+border-radius:20px;
+margin-top:30px;
+overflow:hidden;
+}
+
+.loader span{
+display:block;
+height:100%;
+width:0%;
+border-radius:20px;
+background:linear-gradient(to right,#ff7b00,#ff0055);
+animation:loading 5s linear forwards;
+}
+
+@keyframes loading{
+
+100%{
+width:100%;
+}
+
+}
+
+/* MAIN */
+
+.main-page{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:25px;
+}
+
+.card{
+width:100%;
+max-width:420px;
+background:rgba(15,23,42,0.88);
+border:1px solid rgba(255,255,255,0.08);
+backdrop-filter:blur(12px);
+border-radius:28px;
+padding:35px 28px;
+box-shadow:0 20px 60px rgba(0,0,0,0.45);
+position:relative;
+overflow:hidden;
+}
+
+.card::before{
+content:'';
+position:absolute;
+width:220px;
+height:220px;
+background:linear-gradient(135deg,#ff6a00,#ff0055);
+border-radius:50%;
+top:-120px;
+right:-120px;
+opacity:0.25;
+}
+
+/* HEADER */
+
+.header{
+text-align:center;
+margin-bottom:28px;
+}
+
+.header-logo{
+width:90px;
+height:90px;
+margin:auto;
+border-radius:25px;
+background:linear-gradient(135deg,#ff6a00,#ff0055);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:42px;
+box-shadow:0 10px 30px rgba(255,102,0,0.45);
+}
+
+.header h1{
+margin-top:18px;
+font-size:32px;
+font-weight:700;
+}
+
+.header p{
+margin-top:8px;
+color:#94a3b8;
+font-size:14px;
+line-height:1.5;
+}
+
+/* MARKET */
+
+.marketplace-icons{
+display:flex;
+justify-content:center;
+gap:12px;
+margin:25px 0;
+flex-wrap:wrap;
+}
+
+.market-icon{
+padding:10px 16px;
+border-radius:14px;
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.05);
+font-size:13px;
+font-weight:600;
+transition:.3s;
+}
+
+.market-icon:hover{
+transform:translateY(-4px);
+background:rgba(255,255,255,0.14);
+}
+
+/* INPUT */
+
+.input-group{
+margin-bottom:18px;
+}
+
+.input-group label{
+display:block;
+margin-bottom:8px;
+font-size:14px;
+color:#e2e8f0;
+}
+
+.input-group input{
+width:100%;
+padding:16px;
+border:none;
+outline:none;
+border-radius:16px;
+background:rgba(255,255,255,0.08);
+color:#fff;
+font-size:15px;
+border:1px solid transparent;
+transition:.3s;
+}
+
+.input-group input:focus{
+border-color:#ff7b00;
+box-shadow:0 0 0 4px rgba(255,123,0,0.15);
+}
+
+.input-group input::placeholder{
+color:#94a3b8;
+}
+
+/* BUTTON */
+
+.submit-btn{
+width:100%;
+padding:16px;
+border:none;
+border-radius:18px;
+background:linear-gradient(135deg,#ff7b00,#ff0055);
+color:#fff;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+margin-top:10px;
+transition:.3s;
+box-shadow:0 10px 25px rgba(255,80,0,0.35);
+}
+
+.submit-btn:hover{
+transform:translateY(-3px);
+opacity:.95;
+}
+
+/* ERROR */
+
+.error-box{
+display:none;
+margin-top:18px;
+padding:14px;
+border-radius:14px;
+background:rgba(255,0,80,0.15);
+border:1px solid rgba(255,0,80,0.35);
+font-size:13px;
+text-align:center;
+animation:shake .4s ease;
+}
+
+@keyframes shake{
+
+0%{
+transform:translateX(0);
+}
+
+25%{
+transform:translateX(-5px);
+}
+
+50%{
+transform:translateX(5px);
+}
+
+75%{
+transform:translateX(-5px);
+}
+
+100%{
+transform:translateX(0);
+}
+
+}
+
+/* SUCCESS */
+
+.success-box{
+display:none;
+margin-top:18px;
+padding:14px;
+border-radius:14px;
+background:rgba(0,255,120,0.12);
+border:1px solid rgba(0,255,120,0.35);
+font-size:13px;
+text-align:center;
+}
+
+/* FOOTER */
+
+.footer-text{
+margin-top:18px;
+text-align:center;
+color:#94a3b8;
+font-size:12px;
+line-height:1.6;
+}
+
+/* MOBILE */
+
+@media(max-width:480px){
+
+.card{
+padding:30px 22px;
+}
+
+.header h1{
+font-size:28px;
+}
+
+.splash-title{
+font-size:30px;
+}
+
+}
+
+.wa-widget{
+position:fixed;
+right:14px;
+bottom:14px;
+z-index:9999;
+display:flex;
+align-items:center;
+gap:8px;
+text-decoration:none;
+background:#25D366;
+color:white;
+padding:10px 14px;
+border-radius:60px;
+box-shadow:0 8px 24px rgba(37,211,102,.35);
+animation:waPulse 2.5s infinite;
+}
+
+.wa-icon{
+width:34px;
+height:34px;
+border-radius:50%;
+background:rgba(255,255,255,.15);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:16px;
+}
+
+.wa-text{
+font-size:11px;
+font-weight:600;
+white-space:nowrap;
+}
+
+@keyframes waPulse{
+0%{
+transform:scale(1);
+box-shadow:0 0 0 0 rgba(37,211,102,.5);
+}
+70%{
+transform:scale(1.03);
+box-shadow:0 0 0 18px rgba(37,211,102,0);
+}
+100%{
+transform:scale(1);
+box-shadow:0 0 0 0 rgba(37,211,102,0);
+}
+}
+
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND -->
+
+<div class="bg-animation">
+
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+
+</div>
+
+<!-- SPLASH -->
+
+<div class="splash-screen" id="splash">
+
+<div class="logo-box">
+<div class="rocket">🚀</div>
+</div>
+
+<div class="splash-title">
+Sukses Seller
+</div>
+
+<div class="splash-sub">
+Tools riset dan optimasi marketplace
+</div>
+
+<div class="loader">
+<span></span>
+</div>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main-page">
+
+<div class="card">
+
+<!-- HEADER -->
+
+<div class="header">
+
+<div class="header-logo">
+🚀
+</div>
+
+<h1>
+Sukses Seller
+</h1>
+
+<p>
+</p>
+
+</div>
+
+
+
+<!-- FORM -->
+
+<form id="loginForm">
+
+<div class="input-group">
+
+<label>
+User ID
+</label>
+
+<input
+type="text"
+id="userid"
+placeholder="Masukkan User ID"
+required>
+
+</div>
+
+<div class="input-group">
+
+<label>
+Password
+</label>
+
+<input
+type="password"
+id="password"
+placeholder="Masukkan Password"
+required>
+
+</div>
+
+<button
+type="submit"
+class="submit-btn">
+
+Login</button>
+
+
+</form>
+
+
+<!-- SUCCESS -->
+
+<div class="success-box" id="successBox">
+✅ Login berhasil 
+</div>
+
+<!-- ERROR -->
+
+<div class="error-box" id="errorBox">
+❌ User ID atau Password tidak valid
+</div>
+
+<!-- FOOTER -->
+
+<div class="footer-text">
+@copyright 2026 | powered by PGN
+</div>
+<br><br><br>
+<a href="https://wa.me/6281234567890"
+class="wa-widget"
+target="_blank">
+
+<div class="wa-icon">
+💬
+</div>
+
+<div class="wa-text">
+Request ID</div>
+
+</a>
+</div>
+
+</div>
+
+<script>
+
+/* DATA LOGIN ADMIN */
+/* GANTI SESUAI AKUN YANG DIINGINKAN */
+
+const adminAccounts = [
+
+{
+userid:"sellerpremium",
+password:"boost2026"
+},
+
+{
+userid:"membervip",
+password:"vip12345"
+},
+
+{
+userid:"suksesseller",
+password:"premium2026"
+}
+
+];
+
+/* SPLASH */
+
+setTimeout(()=>{
+
+document
+.getElementById('splash')
+.classList.add('splash-hide');
+
+document.body.style.overflow='auto';
+
+},5500);
+
+/* LOGIN */
+
+document
+.getElementById('loginForm')
+.addEventListener('submit',function(e){
+
+e.preventDefault();
+
+const userid =
+document
+.getElementById('userid')
+.value.trim();
+
+const password =
+document
+.getElementById('password')
+.value.trim();
+
+const errorBox =
+document
+.getElementById('errorBox');
+
+const successBox =
+document
+.getElementById('successBox');
+
+/* RESET */
+
+errorBox.style.display='none';
+successBox.style.display='none';
+
+/* VALIDASI */
+
+if(userid === '' || password === ''){
+
+errorBox.innerHTML =
+'❌ User ID dan Password wajib diisi';
+
+errorBox.style.display='block';
+
+return;
+
+}
+
+/* CEK LOGIN */
+
+const validLogin =
+adminAccounts.find(account =>
+
+account.userid === userid &&
+account.password === password
+
+);
+
+/* JIKA LOGIN BERHASIL */
+
+if(validLogin){
+
+successBox.style.display='block';
+
+setTimeout(()=>{
+
+/* GANTI LINK HALAMAN UTAMA */
+
+window.location.href =
+'https://example.com';
+
+},2500);
+
+}else{
+
+/* LOGIN GAGAL */
+
+errorBox.innerHTML =
+'❌ User ID atau Password tidak valid';
+
+errorBox.style.display='block';
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
